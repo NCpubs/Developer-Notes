@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home</title>
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.svg" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/fonts.css" />
+
+    <style>
+      /* Insert CSS internal styles here. */
+    </style>
+  </head>
+
+  <body id="top">
+    <header>
+      <div class="bg"></div>
+      <div class="banner">
+        <h1>Developer Notes</h1>
+
+        <nav class="nav-drop-down">
+          <input type="checkbox" id="sidebar-active" />
+
+          <label for="sidebar-active" class="sidebar-button-open">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              height="24px"
+              viewBox="0 -960 960 960"
+              width="24px"
+              fill="#e3e3e3"
+            >
+              <path
+                d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"
+              />
+            </svg>
+          </label>
+
+          <label id="sidebar-overlay" for="sidebar-active"></label>
+          <div class="nav-links-container">
+            <label for="sidebar-active" class="sidebar-button-close">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                height="24px"
+                viewBox="0 -960 960 960"
+                width="24px"
+                fill="#e3e3e3"
+              >
+                <path
+                  d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                />
+              </svg>
+            </label>
+            <a href="index.html" class="home-link">Home</a>
+            <a href="pages/vs-code.html">VS Code</a>
+            <a href="pages/html.html">HTML</a>
+            <a href="pages/css.html">CSS</a>
+            <a href="pages/javascript.html">JavaScript</a>
+            <a href="pages/misc.html">Miscellaneous</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <nav class="nav-feature">
+        <a href="pages/vs-code.html">VS Code</a>
+        <a href="pages/html.html">HTML</a>
+        <a href="pages/css.html">CSS</a>
+        <a href="pages/javascript.html">JavaScript</a>
+        <a href="pages/misc.html">Miscellaneous</a>
+      </nav>
+    </main>
+  </body>
+</html>

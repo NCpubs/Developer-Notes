@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Copilot</title>
+  <link rel="icon" type="image/x-icon" href="../assets/images/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/fonts.css">
+</head>
+
+<body id="top">
+
+<header>
+  <div class="bg"></div>
+  <div class="bg-overlay"></div>
+  <a id="top-icon" href="#top"><svg xmlns="http://www.w3.org/2000/svg" height="2rem" viewBox="0 -960 960 960" width="2rem" fill="#e3e3e3"><path d="M440-320h80v-168l64 64 56-56-160-160-160 160 56 56 64-64v168Zm40 240q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></svg></a>
+  <div class="banner">
+    <h1>Miscellaneous</h1>
+    
+    <nav class="nav-drop-down">
+      <input type="checkbox" id="sidebar-active">
+
+      <label for="sidebar-active" class="sidebar-button-open">
+        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/></svg>
+      </label>
+
+      <label id="sidebar-overlay" for="sidebar-active"></label>
+      <div class="nav-links-container">
+        <label for="sidebar-active" class="sidebar-button-close">
+              <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
+        </label>
+        <a href="../index.html" class="home-link">Home</a>
+        <a href="../pages/vs-code.html">VS Code</a>
+        <a href="../pages/html.html">HTML</a>
+        <a href="../pages/css.html">CSS</a>
+        <a href="../pages/javascript.html">JavaScript</a>
+        <a href="../pages/misc.html">Miscellaneous</a>
+      </div>
+    </nav> 
+  </div>
+</header>
+
+<main> 
+
+  <nav class="contents">
+    <h2>Contents</h2>
+    <a href="#bm-css-em-rem-notes">CSS Units: em vs rem</a>
+    <a href="#bm-animate-borders">Animate Borders</a>
+  </nav>
+
+  <section>
+  <h2 id="bm-css-em-rem-notes">CSS Units: <code>em</code> vs <code>rem</code></h2>
+  <small>These notes were created with help from <a href="https://copilot.microsoft.com/">Microsoft Copilot</a>.</small>
+  <p><strong>Summary:</strong> <code>em</code> scales relative to the font size of the current element, while <code>rem</code> scales relative to the root (<code>html</code>) font size. Use <code>rem</code> for global consistency and <code>em</code> for component‑level scaling.</p>
+
+  <h3>What <code>em</code> Measures</h3>
+  <ul>
+    <li>Relative to the <strong>computed font-size of the element itself</strong>.</li>
+    <li>Values <strong>compound</strong> when nested.</li>
+    <li>Useful when you want a component’s spacing to scale with its own text size.</li>
+  </ul>
+
+  <pre><code>/* Example */
+.parent { font-size: 16px; }
+.child  { font-size: 1.25em; }  /* 20px */
+.grandchild { font-size: 1.25em; } /* 25px due to compounding */</code></pre>
+
+  <h3>What <code>rem</code> Measures</h3>
+  <ul>
+    <li>Relative to the <strong>root element’s font-size</strong> (usually <code>html</code>).</li>
+    <li>Does <strong>not</strong> compound.</li>
+    <li>Ideal for consistent typography and spacing systems.</li>
+  </ul>
+
+  <pre><code>html { font-size: 16px; }
+h1 { font-size: 2rem; }  /* 32px */
+p  { font-size: 1rem; }  /* 16px */</code></pre>
+
+  <h3>Best Practices</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Use Case</th>
+        <th>Recommended Unit</th>
+        <th>Reason</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Global typography</td>
+        <td><code>rem</code></td>
+        <td>Predictable and accessible across the entire site.</td>
+      </tr>
+      <tr>
+        <td>Global spacing scale</td>
+        <td><code>rem</code></td>
+        <td>Ensures consistent layout rhythm.</td>
+      </tr>
+      <tr>
+        <td>Component‑local spacing</td>
+        <td><code>em</code></td>
+        <td>Scales with the component’s own font size.</td>
+      </tr>
+      <tr>
+        <td>Avoiding compounding issues</td>
+        <td><code>rem</code></td>
+        <td><code>em</code> nesting can become unpredictable.</td>
+      </tr>
+      <tr>
+        <td>Proportional scaling inside a component</td>
+        <td><code>em</code></td>
+        <td>Padding and spacing grow with the component.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Rule of Thumb</h3>
+  <p><strong>Use <code>rem</code> for everything unless you specifically want nested scaling — then use <code>em</code>.</strong></p>
+
+  <h3>Sources</h3>
+  <ul>
+    <li>freeCodeCamp – CSS Units Overview</li>
+    <li>GitHub – CSS Units Best Practices</li>
+    <li>CodeLucky – Guide to <code>rem</code> Units</li>
+    <li>DEV Community – CSS Units Best Practices</li>
+    <li>MangoHost – <code>rem</code> vs <code>em</code> Best Use Cases</li>
+  </ul>
+</section>
+
+<section>
+  <h2 id="bm-animate-borders">Animate Borders</h2>
+  <div class="animate-card">
+    <h3>Animate Borders</h3>
+    <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Dolorum, esse? Pariatur explicabo sint mollitia molestiae dolore enim, nostrum necessitatibus voluptatibus. Velit deleniti nobis earum quia aspernatur placeat ad ipsum quisquam?</p>
+  </div>
+  <div class="example">
+    <p>Example Code:</p>
+    <pre><code>
+  @property --angle {
+    syntax: "&lt;angle>";
+    initial-value: 0deg;
+    inherits: false;
+  }
+
+  .animate-card {
+    margin: 0 auto;
+    padding: 2em;
+    width: 300px;
+    background: #1c1f2b;
+    text-align: center;
+    border-radius: 10px;
+    position: relative;
+  }
+
+  .animate-card::after, .animate-card::before {
+    --angle: 0deg;
+    content: "";
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    background-image: conic-gradient(from var(--angle),red, orange, yellow, green, blue, indigo, violet, red);
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    z-index: -1;
+    padding: 3px;
+    border-radius: 10px;
+    animation: 3s spin linear infinite;
+  }
+
+  .animate-card::before {
+    filter: blur(1.5rem);
+    opacity: 0.5;
+  }
+
+  @keyframes spin{
+    from{
+      --angle: 0deg;
+    }
+    to {
+      --angle: 360deg;
+    }
+  }
+  </code></pre></div>
+
+  <div class="animate-card animate-card-2">
+    <h3>Animate Borders</h3>
+    <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Dolorum, esse? Pariatur explicabo sint mollitia molestiae dolore enim, nostrum necessitatibus voluptatibus. Velit deleniti nobis earum quia aspernatur placeat ad ipsum quisquam?</p>
+  </div>
+  <div class="example">
+    <p>Example code (that overrides the above background-image code):</p>
+    <pre><code>
+  .animate-card-2::after, .animate-card-2::before {
+    background-image: conic-gradient(from var(--angle),transparent 70%, blue);
+  }
+    </code></pre>
+  </div>
+</section>
+
+</main>
+</body>
+</html>

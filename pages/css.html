@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+  
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS</title>
+  <link rel="icon" type="image/x-icon" href="../assets/images/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/examples.css">
+</head>
+
+<body id="top">
+
+<header>
+  <div class="bg"></div>
+  <div class="bg-overlay"></div>
+  <a id="top-icon" href="#top"><svg xmlns="http://www.w3.org/2000/svg" height="2rem" viewBox="0 -960 960 960" width="2rem" fill="#e3e3e3"><path d="M440-320h80v-168l64 64 56-56-160-160-160 160 56 56 64-64v168Zm40 240q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></svg></a>
+  <div class="banner">
+    <h1>CSS</h1>
+    
+    <nav class="nav-drop-down">
+      <input type="checkbox" id="sidebar-active">
+
+      <label for="sidebar-active" class="sidebar-button-open">
+        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/></svg>
+      </label>
+
+      <label id="sidebar-overlay" for="sidebar-active"></label>
+      <div class="nav-links-container">
+        <label for="sidebar-active" class="sidebar-button-close">
+              <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
+        </label>
+        <a href="../index.html" class="home-link">Home</a>
+        <a href="../pages/vs-code.html">VS Code</a>
+        <a href="../pages/html.html">HTML</a>
+        <a href="../pages/css.html">CSS</a>
+        <a href="../pages/javascript.html">JavaScript</a>
+        <a href="../pages/misc.html">Miscellaneous</a>
+      </div>
+    </nav> 
+  </div>
+</header>
+
+<main>
+
+  <nav class="contents">
+    <h2>Contents</h2>
+    <a href="#bm-implementation">Implementation</a>
+    <a href="#bm-selectors">Selectors</a>
+    <a href="#bm-units">Units</a>
+    <a href="#bm-box-model">Box-Model</a>
+    <a href="#bm-inline-vs-block">Inline vs Block Elements</a>
+    <a href="#bm-gradients">Gradients</a>
+    <a href="#bm-shadows">Shadows</a>
+    <a href="#bm-gradients">Gradients</a>
+    <a href="#bm-combinators">Combinators</a>
+    <a href="#bm-attribute-selectors">Attribute Selectors</a>
+    <a href="#bm-pseudo-classes">Pseudo Classes</a>
+    <a href="#bm-transitions">Transitions</a>
+    <a href="#bm-position">Position</a>
+    <a href="#bm-pesudo-elements">Pesudo Elements</a>
+    <a href="#bm-variables">Variables</a>
+    <a href="#bm-animations">Animations</a>
+    <a href="#bm-flexbox">Flexbox</a>
+    <a href="#bm-grid">Grid</a>
+  </nav>
+
+  <section>
+    <h2 id="#bm-implementation">Implementation</h2>
+
+    <p>Refer to <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics">CSS Styling Basics</a>.</p>
+
+    <p>Cascading Style Sheet (CSS) styles HTML elements by using <strong>rules</strong> comprised of a <strong>selector</strong> and a <strong>declaration block</strong>. Within the declaration block, <strong>properties</strong> are assigned <strong>values</strong>.</p>
+
+    <h3>Inline</h3>
+    <p>CSS can be used <span title="This is a span styled with inline css." style="color:blue; background-color: yellow;">inline</span> to style elements within the HTML document. This is done by using the "style" attribute on the HTML element. However, doing so is not recommended.</p>
+
+    <h3>Internal</h3>
+    <p class="font-cursive">Internal CSS uses the "style" element (generally placed in the "head" element of the HTML page) to implement CSS. This paragraph is styled with cursive font using internal CSS.</p>
+
+    <h3>External</h3>
+    <p>Styling HTML with external CSS is the most common practice. This is done by creating a .css file and linking the HTML page to it. To do so, use the "link" tag under the "head" tag (typically after the title). Set the "rel" attribute (stands for relation") to "stylesheet" and the "href" attribute to the relative file path to the .css file. </p>
+  </section>
+
+  <section>
+    <h2 id="bm-selectors">Selectors</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Selector</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Type</td>
+          <td>For the entire HTML elements of that type; for example, the body, p, div, etc.</td>
+        </tr>
+        <tr>
+          <td>Class</td>
+          <td>Start with . in CSS any element with the assigned class (e.g., .redbackground). Classes are intended to be used multiple times and can be assigned to any number of HTML elements (e.g., class="redbackground).</td>
+        </tr>
+        <tr>
+          <td>ID</td>
+          <td>Start with # in CSS (e.g.#redparagraph). Selects the HTML element with matching ID. IDs are unique, so there should only be one HTML element with an ID (e.g., ID="redparagraph")</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2 id="bm-units">Units</h2>
+    <p>Refer to <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Values_and_units" target="_blank">MDN CSS Styling Basics > Values and Units</a>.</p>
+    <h3>Absolute</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Unit</th>
+          <th>Name</th>
+          <th>Equivalent to</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>cm</td>
+          <td>Centimeters</td>
+          <td>1cm = 37.8px = 25.2/64in</td>
+        </tr>
+        <tr>
+          <td>mm</td>
+          <td>Millimeters</td>
+          <td>1mm = 1/10th of 1cm</td>
+        </tr>
+        <tr>
+          <td>Q</td>
+          <td>Quarter-millimeters</td>
+          <td>1Q = 1/40th of 1cm</td>
+        </tr>
+        <tr>
+          <td>in</td>
+          <td>Inches</td>
+          <td>1in = 2.54cm = 96px</td>
+        </tr>
+        <tr>
+          <td>pc</td>
+          <td>Picas</td>
+          <td>1pc = 1/6th of 1in</td>
+        </tr>
+        <tr>
+          <td>pt</td>
+          <td>Points</td>
+          <td>1pt = 1/72nd of 1in</td>
+        </tr>
+        <tr>
+          <td>px</td>
+          <td>Pixel</td>
+          <td>1px = 1/96th of 1in</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Relative</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Unit</th>
+          <th>Relative to...</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>em</td>
+          <td>Font size of this element, or the font size of the parent element when used for font-size.</td>
+        </tr>
+        <tr>
+          <td>rem</td>
+          <td>Font size of the root element.</td>
+        </tr>
+        <tr>
+          <td>vh</td>
+          <td>Viewport's height.</td>
+        </tr>
+        <tr>
+          <td>vw</td>
+          <td>Viewport's width.</td>
+        </tr>
+        <tr>
+          <td>%</td>
+          <td>Percentages are always set relative to some other value (e.g., the parent element). For example, if you set an element's font-size as a percentage, it will be a percentage of the font-size of the element's parent. If you use a percentage for a width value, it will be a percentage of the width of the parent.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2 id="bm-box-model">Box-Model</h2>
+    <p>In CSS, every element has a box around it, which is known as <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model" target="_blank">the box model</a>. The box model is comprised of the following components:</p>
+    <ul>
+      <li>Content</li>
+      <li>Padding</li>
+      <li>Border</li>
+      <li>Margin</li>
+    </ul>
+    <img src="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model/box-model-devtools.png" alt="The box model." width="100%" height="auto">
+    <p>By default, the element boxes use a <strong>box-sizing</strong> property value of <strong>  content-box</strong>, in which each component has its own width values that add upon each other. This is not always desirable, so there is another box-sizing value of <strong>border-box</strong> that keeps the border and padding values within the established element size.</p>
+  </section>
+
+  <section>
+    <h2 id="bm-inline-vs-block">Inline vs Block Elements</h2>
+    <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Display/Block_and_inline_layout target="_blank"">Block and inline layout in normal flow</a>
+    <p>Each HTML element is either a block or inline element by default. Block elements take up their own line. Inline elements flow with the line they are on, but some style changes won't apply to them (e.g., vertical margins, width, and height). However, the <strong>display</strong> property of elements can be changed to <em>inline</em>, <em>block</em>, and <em>inline-block</em>. The inline-block value allows elements to still flow like an inline element but be styled like a block elements.</p>
+    <p>The display property can also be set to a value of <strong>none</strong> to hide the element.</p>
+  </section>
+
+  <section>
+    <h2 id="bm-gradients">Gradients</h2>
+    <h3>Linear</h3>
+    <div class="box" style="background-image: linear-gradient(45deg, red, yellow);">
+        background-image: linear-gradient(45deg, red, yellow);
+    </div>
+    <div class="box" style="background-image: linear-gradient(to bottom right, black 30%, red 50%, blue 50%, blue 60%, yellow 60%);">
+        background-image: linear-gradient(to bottom right, black 30%, red 50%, blue 50%, blue 60%, yellow 60%);</div>
+    </div>
+
+    <h3>Radial</h3>
+    <div class="box" style="background-image: radial-gradient(red, yellow);">
+        background-image: radial-gradient(red, yellow);
+    </div>
+    <div class="box" style="background-image: radial-gradient(red, yellow 50%, transparent 50%), linear-gradient(to right, green, blue);">
+        background-image: radial-gradient(red, yellow 50%, transparent 50%), linear-gradient(to right, green, blue);
+    </div>
+
+    <h3>Blackhole Example</h3>
+    <div class="box blackhole">background-image: radial-gradient(black 45%, white 45%, transparent 55%), url(universe.jpg);   background-size: cover;</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="bm-shadows">Shadows</h2>
+    <div class="box" style="background-color: navy; box-shadow: 10px 10px 5px orange;">
+      background-color: navy; box-shadow: 10px 10px 5px white;
+    </div>
+
+    <div class="box" style="background-color: navy; box-shadow: 0px 0px 50px orange inset;">
+      background-color: navy; box-shadow: 0px 0px 50px orange inset;
+    </div>
+
+    <div class="box" style="background-color: navy; box-shadow: 0px 0px 50px orange inset, -10px -10px 0 green;">
+      background-color: navy; box-shadow: 0px 0px 50px orange inset, -10px -10px 0 green;;
+    </div>
+  </section>
+
+  <section>
+    <h2 id="bm-combinators">Combinators</h2>
+    <p>Refer to <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Combinators" target="_blank">CSS styling basics: Combinators</a> and <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Selectors/Selectors_and_combinators" target="_blank">CSS selectors and combinators</a>.</p>
+    <ul>
+      <li>Descendant " " (space) <p>Selects all the elements even if nested under another element.</p></li>
+      <li>Child Selector ">"<p>Selects only the direct children, so it will not select elements if nested under another element.</p></li>
+      <li>Next-sibling "+" <p>Selects only the next sibliing after the element.</p></li>
+      <li>Subsequent-sibling "~"" <p>Selects all the siblings that come after the element.</p></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="bm-attribute-selectors">Attribute Selectors</h2>
+    <p>HTML elements can have attributes that give further detail about the element being marked up. CSS can use attribute selectors to target elements with certain attributes.</p>
+    <p>Refer to <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Attribute_selectors" target="_blank">CSS styling basics: Attribute Selectors</a> and <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Attribute_selectors" target="_blank">Attribute selectors</a>.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Example Descripion</th>
+          <th>Example Code</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>&lt;a> elements with a title attribute</td>
+          <td>a[title] {color: purple;}</td>
+        </tr>
+        <tr>
+          <td>&lt;a> elements with an href matching "https://example.org"</td>
+          <td>a[href="https://example.org"]{color: green;}</td>
+        </tr>
+        <tr>
+          <td>&lt;a> elements with an href containing "example"</td>
+          <td>a[href*="example"] {font-size: 2em;}</td>
+        </tr>
+        <tr>
+          <td>&lt;a> elements with an href ending ".org", case-insensitive</td>
+          <td>a[href$=".org" i] {font-style: italic;}</td>
+        </tr>
+        <tr>
+          <td>&lt;a> elements whose class attribute contains the word "logo"</td>
+          <td>a[class~="logo"] {padding: 2px;}</td>
+        </tr>
+      </tbody>      
+    </table>
+
+  </section>
+
+  <section>
+    <h2 id="bm-pseudo-classes">Pseudo Classes</h2>
+    <p>Refer to <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Pseudo_classes_and_elements" target="_blank">CSS styling basics: Pseudo-classes and pseudo-elements</a> and <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes" target="_blank">Pseudo-classes</a>.</p>
+    <p>To use a pseudo-class, enter the selector followed by a colon and the name of the pseudo-class (e.g., a:hover).</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Common Pseudo-class</th>
+          <th>Notes</th>
+          <th>Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>hover</td>
+          <td>Best practice is to only apply hover to elements that are clickable.</td>
+          <td><button class="hover-ex">Hover Here</button></td>
+        </tr>
+        <tr>
+          <td>visited</td>
+          <td>To tyle a link once a user visits it. Only works for links.</td>
+          <td><a class="visited-ex" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes" target="_blank">Pseudo-classes</a></td>
+        </tr>
+        <tr>
+          <td>active</td>
+          <td>To style a link while a use clicks on it. Only works for links.</td>
+          <td><a  class="active-ex" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes" target="_blank">Pseudo-classes</a></td>
+        </tr>
+      <tr>
+        <td>focus</td>
+        <td>Triggers when the focus is on the element.</td>
+        <td><input class="focus-ex" type="number" max="10" placeholder="focus here"></td>
+      </tr>
+      <tr>
+        <td>invalid</td>
+        <td>Used for inputs. Triggers when an invalid entry is made.</td>
+        <td><input
+          class="invalid-ex" type="number" max="10" placeholder="max is 10"></td>
+      </tr>
+      <tr>
+        <td>valid</td>
+        <td>Used for inputs. Triggers when an valid entry is made.</td>
+        <td><input class="valid-ex" type="number" max="10" placeholder="max is 10" required>
+        </td>
+      </tr>
+      <tr>
+        <td>checked</td>
+        <td>Used for checkboxes or options.</td>
+        <td><input class="checked-ex" type="checkbox"><span>Checked Ex.</span></td>
+      </tr>
+      <tr>
+        <td>first-child<br>last-child<br>nth-child</td>
+        <td>Selects the first/last/nth child of the parent.<br><br>nth examples:<br> nth-child(4)<br> nth-child(even)<br> nth-child(odd)<br> nth-child(3n)</td>
+        <td>
+          <ul class="child-ex">
+            <li>This is a list-item.</li>
+            <li>This is a list-item.</li>
+            <li>This is a list-item.</li>
+            <li>This is a list-item.</li>
+            <li>This is a list-item.</li>
+            <li>This is a list-item.</li>
+          </ul>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+
+  </section>
+
+  <section>
+    <h2 id="bm-transitions">Transitions</h2>
+    <p>Refer to <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transition" target="_blank">transition</a>. The below example shows a transition on hover. Each property has its own time listed and width has a specified timing function. All transition properties can be set a once instead (e.g., transition: all 1s ease-out;).</p>
+    <p>As a special note for the below example, the height also transitions despite not being explicit because the aspect ratio of the box class is set to 1/1.</p>
+    <div class="box trans-ex-1">
+      <p>.trans-ex-1 {background-color: royalblue; transition: 
+    border-radius 1s, background-color 3s, width 5s ease-in-out;}</p>
+      <p>.trans-ex-1:hover {border-radius: 25%; background-color: aqua; width: 200px;}</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="bm-position">Position</h2>
+    <p>Refer to <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position" target="_blank">position</a>. Position has five possible values:</p>
+    <ol>
+      <li><strong>Static</strong>&mdash; (Default) Positioned according to the Normal Flow of the document. The top, right, bottom, left, and z-index properties have no effect.</li>
+      <li><strong>Relative</strong>&mdash;Positioned according to the normal flow of the document, and then offset relative to itself based on the values of top, right, bottom, and left.</li>
+      <li><strong>Absolute</strong>&mdash;Positioned relative to its closest positioned ancestor (if any) or to the initial containing block. Its final position is determined by the values of top, right, bottom, and left.</li>
+      <li><strong>Fixed</strong>&mdash;Positioned relative to its initial containing block, which is the viewport in the case of visual media. Its final position is determined by the values of top, right, bottom, and left. <em>(i.e., fixed keeps the element fixed to the window during scroll.)</em></li>
+      <li><strong>Sticky</strong>&mdash;Positioned according to the normal flow of the document, and then offset relative to its nearest scrolling ancestor and containing block (nearest block-level ancestor), including table-related elements, based on the values of top, right, bottom, and left. A sticky element "sticks" to its nearest ancestor that has a "scrolling mechanism." </li>
+    </ol>
+    <p>When any value other than static is assigned, the following position properties can be used:</p>
+    <ul>
+      <li>Top</li>
+      <li>Bottom</li>
+      <li>Left</li>
+      <li>Right</li>
+      <li>Z-index</li>
+    </ul>
+    <p>Positioning will use the origin (i.e., the top left of the box), so an element must also be translated half of its x and y-axis to be centered. For example:<br>
+      position: relative;
+      top: 50%;
+      left: 50%;
+      translate: -50% -50%;
+    </p>
+    <p class="example">Hover over the small square below to see <code>transform: translate(-50%, -50%);</code> applied.</p>
+    <div class="box" style="align-content: start;">
+      <div class="sml-sqr"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="bm-pesudo-elements">Pesudo Elements</h2>
+    <p>Refer to <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Pseudo_classes_and_elements" target="_blank">CSS Styling Basics: Pseudo-Classes and Pseudo-Elements</a> and <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-elements">Pseudo-elements.</a></p>
+
+    <p>A CSS pseudo-element is a keyword added to a selector that lets you style a specific part of the selected element(s).</p>
+
+    <p>If the element will not have any content, you must still set the content property with empty double quotes. Otherwise, the element will not display. You must also set the position to absolute and the parent position to relative for the pseudo-element to display.</p>
+
+    <div class="example pseudo-element-ex">
+      This example is a div with class="pseudo-element-ex". The CSS code that creates the gradient element below is:<br><br>
+      <pre><code>
+        .pseudo-element-ex {
+          display: block;
+          max-width: max-content;
+          position: relative;
+        }
+
+        .pseudo-element-ex::before {
+          content: "";
+          height: 1em;
+          width: 100%;
+          background: 
+            linear-gradient(
+              to right, 
+              rgba(100, 0, 100, 0.8), 
+              rgba(0, 100, 100, 0.8)
+            );
+          border-radius: 0.5em; 
+          position: absolute; 
+          bottom: 0; 
+          left: 0;
+        }
+      </code></pre>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Pseudo-element</th>
+          <th>Description</th>
+          <th>Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>::before</td>
+          <td>Inserts content before an element’s content.</td>
+          <td><code>p::before { content: "Note: "; }</code></td>
+        </tr>
+        <tr>
+          <td>::after</td>
+          <td>Inserts content after an element’s content.</td>
+          <td><code>p::after { content: " ✔"; }</code></td>
+        </tr>
+        <tr>
+          <td>::first-line</td>
+          <td>Styles the first line of text.</td>
+          <td><code>p::first-line { font-weight: bold; }</code></td>
+        </tr>
+        <tr>
+          <td>::first-letter</td>
+          <td>Styles the first letter of text.</td>
+          <td><code>p::first-letter { font-size: 2em; }</code></td>
+        </tr>
+        <tr>
+          <td>::selection</td>
+          <td>Styles text selected by the user.</td>
+          <td><code>::selection { background: yellow; }</code></td>
+        </tr>
+        <tr>
+          <td>::placeholder</td>
+          <td>Styles placeholder text in input fields.</td>
+          <td><code>input::placeholder { color: gray; }</code></td>
+        </tr>
+        <tr>
+          <td>::marker</td>
+          <td>Styles list item markers (bullets/numbers).</td>
+          <td><code>li::marker { color: red; }</code></td>
+        </tr>
+        <tr>
+          <td>::backdrop</td>
+          <td>Styles the backdrop of elements like modals.</td>
+          <td><code>::backdrop { background: rgba(0,0,0,0.5); }</code></td>
+        </tr>
+        <tr>
+          <td>::file-selector-button</td>
+          <td>Styles the button of file input controls.</td>
+          <td><code>input[type="file"]::file-selector-button { background: blue; }</code></td>
+        </tr>
+        <tr>
+          <td>::cue</td>
+          <td>Styles WebVTT captions in media elements.</td>
+          <td><code>::cue { color: white; background: black; }</code></td>
+        </tr>
+        <tr>
+          <td>::part()</td>
+          <td>Styles parts of shadow DOM elements exposed via <code>part</code> attribute.</td>
+          <td><code>custom-element::part(header) { color: green; }</code></td>
+        </tr>
+        <tr>
+          <td>::slotted()</td>
+          <td>Styles elements placed into slots of shadow DOM.</td>
+          <td><code>slot::slotted(span) { font-style: italic; }</code></td>
+        </tr>
+        <tr>
+          <td>::cue-region</td>
+          <td>Styles entire caption regions in media.</td>
+          <td><code>::cue-region { background: rgba(0,0,0,0.7); }</code></td>
+        </tr>
+        <tr>
+          <td>::spelling-error</td>
+          <td>Highlights spelling errors in editable text.</td>
+          <td><code>::spelling-error { text-decoration: underline red; }</code></td>
+        </tr>
+        <tr>
+          <td>::grammar-error</td>
+          <td>Highlights grammar errors in editable text.</td>
+          <td><code>::grammar-error { text-decoration: underline blue; }</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <small>The above table was created with help from <a href="https://copilot.microsoft.com/">Microsoft Copilot</a>.</small>
+  </section>
+
+  <section>
+    <h2 id="bm-variables">Variables</h2>
+    <p>Refer to <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties">Using CSS Custom Properties (Variables)</a>.</p>
+    <p>Variables (i.e., custom properties) can be defined in CSS to use the same values across multiple. To do so, the root, which is the top-level parent element and is even higher than the HTML element. For example:</p>
+    <pre><code class="example">
+      :root{
+        --primary-color: #050634;
+      }</code></pre>
+    <p>To call the variable, the "var" function is used. For example:</p>
+    <pre><code class="example">
+      body{
+        color: var(--primary-color);
+      }</code></pre>
+  </section>
+
+  <section>
+    <h2 id="bm-animations">Animations</h2>
+    <p>Refer to <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations">CSS Animations</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations/Using">Using CSS Animations</a>, and <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation">Animation</a>.</p>
+    <p>The CSS animations module lets you animate the values of CSS properties, such as background-position and transform, over time by using keyframes. Each keyframe describes how the animated element should render at a given time during the animation sequence. You can use the properties in the animations module to control the duration, number of repetitions, delayed start, and other aspects of an animation.</p>
+    <p>If an animation involves one step (e.g., scale), the transition property is preferable. However, if an animation requires multiple steps (e.g., scale and rotate), the animation property is necessary.</p>
+    <p>Animations require the "@keyframes" at-rule (refer to <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@keyframes">@keyframes</a>) to define the animation steps. With keyframes, the start of the animation is 0% and the end of the animaition is 100%. The animation name (i.e., identifier) is also defined with the keyframes.</p>
+    <p>The animation module will attempt to "fill-in" animations to ensure a smooth animation between keyframes, so explicit property and value setting at each keyframes. Additionally, the <strong>animation property</strong> shorthand may be used to consolidate the code instead of entering all relevant <strong>animation sub-properties</strong>.</p>
+    <div class="box animate-ex">Animation Example</div>
+
+    <div class="example">
+      <p>Example CSS code for the above animation:</p>
+      <pre><code>
+        .animate-ex { 
+          font-size: 1.35rem;
+          background-color: bisque;
+          color: grey;
+          animation-name: spin;
+          animation-duration: 5s;
+          animation-timing-function: ease-in-out;
+          animation-delay: 1s;
+          animation-iteration-count: infinite; /* Default is 1. */
+          animation-direction: alternate;
+          animation-fill-mode: forwards;
+          animation-play-state: running;
+        } 
+
+        .animate-ex:hover {
+          animation-play-state: paused;
+        }
+
+        @keyframes spin { 
+          0% {
+          }
+          50% {
+            scale: 0.8;
+            transform: rotate(0);
+            border-radius: 0;
+          }
+          100% {
+            transform: rotate(360deg);
+            border-radius: 50%;
+            scale: 0.8;
+          }
+        }
+      </code></pre>
+      <p>The animation sub-properties can be consolidated as follows:</p>
+      <p><code>animation: spin 5s ease-in-out 1s infinite alternate forwards running;</code></p>
+    </div>
+
+    <div class="box relative">
+      <div class="loading-ex"></div>
+    </div>
+    <div class="example">
+      <p>Example CSS code for the above animation:</p>
+      <pre><code>
+        .loading-ex {
+          height: 4em;
+          width: 4em;
+          border: 0.5em solid aqua;
+          border-radius: 10%;
+          box-shadow: 0 0 1em aqua, 0 0 1em aqua inset;
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          translate: -50% -50%;
+          z-index: 3;
+          animation: 2s loading ease-in-out infinite;
+        }
+
+        @keyframes loading {
+          0% {
+            transform: rotateX(0) rotateY(0) rotateZ(0);
+          }
+          33% {
+            transform: rotateX(180deg) rotateY(0) rotateZ(0);
+          }
+          66% {
+            transform: rotateX(180deg) rotateY(180deg) rotateZ(0);
+          }
+          100% {
+            transform: rotateX(180deg) rotateY(180deg) rotateZ(180deg);
+          }
+        }
+      </code></pre>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="bm-flexbox">Flexbox</h2>
+    <p>Refer to <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox">Flexbox</a> and <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts">Basic Concepts of Flexbox</a></p>
+    <p>Flexbox is a <strong>one-dimensional</strong> layout method for arranging items in rows or columns. Items flex (expand) to fill additional space or shrink to fit into smaller spaces.</p>
+
+    <h3>The Flex Model</h3>
+    <img src="../assets/images/flex_terms.png" alt="The flex model." width="100%" height="auto">
+
+    <h3>Primary Flexbox Properties and Values</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Flexbox Property</th>
+          <th>Values & Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>display</td>
+          <td>
+            <strong>flex</strong>: enables flexbox layout<br>
+            <strong>inline-flex</strong>: enables flexbox layout but behaves like inline element
+          </td>
+        </tr>
+        <tr>
+          <td>flex-direction</td>
+          <td>
+            <strong>row</strong>: items left to right<br>
+            <strong>row-reverse</strong>: items right to left<br>
+            <strong>column</strong>: items top to bottom<br>
+            <strong>column-reverse</strong>: items bottom to top
+          </td>
+        </tr>
+        <tr>
+          <td>flex-wrap</td>
+          <td>
+            <strong>nowrap</strong>: all items on one line<br>
+            <strong>wrap</strong>: items wrap onto multiple lines<br>
+            <strong>wrap-reverse</strong>: items wrap onto multiple lines in reverse order
+          </td>
+        </tr>
+        <tr>
+          <td>justify-content</td>
+          <td>
+            <strong>flex-start</strong>: items packed at start<br>
+            <strong>flex-end</strong>: items packed at end<br>
+            <strong>center</strong>: items centered<br>
+            <strong>space-between</strong>: equal space between items<br>
+            <strong>space-around</strong>: equal space around items<br>
+            <strong>space-evenly</strong>: equal space distributed across items
+          </td>
+        </tr>
+        <tr>
+          <td>align-items</td>
+          <td>
+            <strong>stretch</strong>: items stretch to fill cross-axis<br>
+            <strong>flex-start</strong>: items aligned to start of cross-axis<br>
+            <strong>flex-end</strong>: items aligned to end of cross-axis<br>
+            <strong>center</strong>: items centered on cross-axis<br>
+            <strong>baseline</strong>: items aligned by text baseline
+          </td>
+        </tr>
+        <tr>
+          <td>align-content</td>
+          <td>
+            <strong>stretch</strong>: lines stretch to fill space<br>
+            <strong>flex-start</strong>: lines packed at start<br>
+            <strong>flex-end</strong>: lines packed at end<br>
+            <strong>center</strong>: lines centered<br>
+            <strong>space-between</strong>: equal space between lines<br>
+            <strong>space-around</strong>: equal space around lines
+          </td>
+        </tr>
+        <tr>
+          <td>align-self</td>
+          <td>
+            <strong>auto</strong>: inherits from align-items<br>
+            <strong>flex-start</strong>: align item to start<br>
+            <strong>flex-end</strong>: align item to end<br>
+            <strong>center</strong>: center item<br>
+            <strong>baseline</strong>: align by text baseline<br>
+            <strong>stretch</strong>: stretch to fill cross-axis
+          </td>
+        </tr>
+        <tr>
+          <td>flex</td>
+          <td>
+            Shorthand for <strong>flex-grow</strong>, <strong>flex-shrink</strong>, and <strong>flex-basis</strong><br>
+            Example: <code>flex: 1 0 auto;</code>
+          </td>
+        </tr>
+        <tr>
+          <td>order</td>
+          <td>
+            Numeric value that controls the order of items (default is 0). Lower values appear first.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <small>This table was created with help from <a href="https://copilot.microsoft.com/">Microsoft Copilot</a>.</small>
+
+  <h3>Justify-content examples</h3>
+  <p>Note: These values can also be used for align-items for the corresponding effect on the cross-axis.</p>
+  <div class="demo-container">
+    <div class="flex-demo">
+      <strong>flex-start</strong>
+      <div class="flex-box" style="justify-content:flex-start;">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+      </div>
+    </div>
+
+    <div class="flex-demo">
+      <strong>flex-end</strong>
+      <div class="flex-box" style="justify-content:flex-end;">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+      </div>
+    </div>
+
+    <div class="flex-demo">
+      <strong>center</strong>
+      <div class="flex-box" style="justify-content:center;">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+      </div>
+    </div>
+
+    <div class="flex-demo">
+      <strong>space-between</strong>
+      <div class="flex-box" style="justify-content:space-between;">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+      </div>
+    </div>
+
+    <div class="flex-demo">
+      <strong>space-around</strong>
+      <div class="flex-box" style="justify-content:space-around;">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+      </div>
+    </div>
+
+    <div class="flex-demo">
+      <strong>space-evenly</strong>
+      <div class="flex-box" style="justify-content:space-evenly;">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+      </div>
+    </div>
+  </div>
+
+  <small>These examples were created with help from <a href="https://copilot.microsoft.com/">Microsoft Copilot</a>.</small>
+
+  </section>
+
+  <section>
+    <h2 id="bm-grid">Grid</h2>
+    <p>Refer to <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Grids">CSS Grid Layout</a>and <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout">Guide: CSS Grid Layout</a>.</p>
+    <p>CSS grid layout is a <strong>two-dimensional</strong>  layout system for the web. It lets you organize content into rows and columns and offers many features to simplify the creation of complex layouts.</p>
+
+    <h3>The CSS Grid Layout</h3>
+    <p>A grid will typically have columns, rows, and then gaps between each row and column. The gaps are commonly referred to as gutters.</p>
+    <img src="../assets/images/grid.png" alt="An overview of the CSS grid layout." width="100%" height="auto">
+    <p>The following image shows a three-column track grid with new rows created at a minimum of 100 pixels and a maximum of auto. Items have been placed onto the grid using line-based placement. The example uses display, grid-template-columns, grid-template-rows, and gap to create the grid, and grid-column and grid-row to position items within in the grid.</p>
+    <img src="../assets/images/css_grid_in_action.png" alt="An example of the CSS grid layout in action." width="100%" height="auto">
+
+    <h3>Grid-Auto-Flow</h3>
+    <p>Refer to <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/grid-auto-flow">grid-auto-flow</a>.</p>
+    
+    <p>The grid-auto-flow CSS property controls how the auto-placement algorithm works, specifying exactly how auto-placed items get flowed into the grid. New items are placed in rows by default (i.e., <code>grid-auto-flow: row;</code>)</p>
+
+    <h3>Examples</h3>
+    <h4>grid-template-columns and grid-template-rows</h4>
+    <p>To work with the grid layout, set the display property to the grid value. The number of columns and the number of rows can be explicitly defined using the <code>grid-template-columns</code> and <code>grid-template-rows</code> properties. However, the browser will automatically determine the number of columns and rows if not provided. Additionally, the gap between items (i.e., the gutters) can be defined using the <code>gap</code> property.</p>
+    <p class="example">This code declares the grid display and sets three columns at 200px each. The number of rows will automatically be determined by the browser based on the number of items and the defined columns.<br><br><code>display: grid; grid-template-columns: 200px 200px 200px; gap: 10px;</code></p>
+
+    <div class="grid-container-ex1">
+      <div class="grid-item">1</div>
+      <div class="grid-item">2</div>
+      <div class="grid-item">3</div>
+      <div class="grid-item">4</div>
+      <div class="grid-item">5</div>
+      <div class="grid-item">6</div>
+      <div class="grid-item">7</div>
+      <div class="grid-item">8</div>
+      <div class="grid-item">9</div>
+    </div>
+    <h4>Fraction (i.e., "fr") unit</h4>
+    <p>When working with the grid, you can also use the "fr" (i.e., fraction) unit to help with responsiveness.</p>
+    <p class="example">For example, we can use the following to create three columns with equal width:<br><code>grid-template-columns: 1fr 1fr 1fr;</code></p>
+
+    <div class="grid-container-ex2">
+      <div class="grid-item">1</div>
+      <div class="grid-item">2</div>
+      <div class="grid-item">3</div>
+      <div class="grid-item">4</div>
+      <div class="grid-item">5</div>
+      <div class="grid-item">6</div>
+      <div class="grid-item">7</div>
+      <div class="grid-item">8</div>
+      <div class="grid-item">9</div>
+    </div>
+
+    <h4>align-self and justify-self</h4>
+    <p>Similar to flexbox, the justify and align properties may be used to position items.</p>
+
+    <p class="example">For example, the cited grid items are now aligned and justified center using:<br><code>justify-self: center; align-self: center;</code></code></p>
+
+    <div class="grid-container-ex2">
+      <div class="grid-item grid-item-centered">1</div>
+      <div class="grid-item grid-item-centered">2</div>
+      <div class="grid-item grid-item-centered">3</div>
+      <div class="grid-item grid-item-centered">4</div>
+      <div class="grid-item grid-item-centered">5</div>
+      <div class="grid-item grid-item-centered">6</div>
+      <div class="grid-item grid-item-centered">7</div>
+      <div class="grid-item grid-item-centered">8</div>
+      <div class="grid-item grid-item-centered">9</div>
+    </div>
+
+    <h4>Allowing grid-items to fill the space</h4>
+    <p>Despite the above example, allowing the grid items to fill the entire grid space by not defining their size is preferable in many applications. When doing so, the <code>justify-self</code> and <code>align-self</code> properties are also not needed.</p>
+
+    <div class="grid-container-ex2">
+      <div class="grid-item-undefined">1</div>
+      <div class="grid-item-undefined">2</div>
+      <div class="grid-item-undefined">3</div>
+      <div class="grid-item-undefined">4</div>
+      <div class="grid-item-undefined">5</div>
+      <div class="grid-item-undefined">6</div>
+      <div class="grid-item-undefined">7</div>
+      <div class="grid-item-undefined">8</div>
+      <div class="grid-item-undefined">9</div>
+    </div>
+
+    <h4>grid-auto-rows</h4>
+    <p>Additionally, defining the grid's overall height or row heights can cause inconsistencies when new items are added. Therefore, defining one overall row height using <code>grid-auto-rows</code> is considered best practice for consistently sized rows instead of using <code>grid-template-rows</code> to define individual row heights when the grid dimensions are not known.</p>
+
+    <p class="example"><code>min-height: 500px;</code></p>
+    <div class="grid-container-ex3" style="min-height: 500px;">
+      <div class="grid-item-undefined">1</div>
+      <div class="grid-item-undefined">2</div>
+      <div class="grid-item-undefined">3</div>
+      <div class="grid-item-undefined">4</div>
+      <div class="grid-item-undefined">5</div>
+      <div class="grid-item-undefined">6</div>
+      <div class="grid-item-undefined">7</div>
+      <div class="grid-item-undefined">8</div>
+      <div class="grid-item-undefined">9</div>
+      <div class="grid-item-undefined">10</div>
+      <div class="grid-item-undefined">11</div>
+    </div>
+    <p><em>...compared to...</em></p>
+    <p class="example"><code>grid-template-rows: 200px 200px 200px;</code></p>
+    <div class="grid-container-ex3" style="grid-template-rows: 200px 200px 200px;">
+      <div class="grid-item-undefined">1</div>
+      <div class="grid-item-undefined">2</div>
+      <div class="grid-item-undefined">3</div>
+      <div class="grid-item-undefined">4</div>
+      <div class="grid-item-undefined">5</div>
+      <div class="grid-item-undefined">6</div>
+      <div class="grid-item-undefined">7</div>
+      <div class="grid-item-undefined">8</div>
+      <div class="grid-item-undefined">9</div>
+      <div class="grid-item-undefined">10</div>
+      <div class="grid-item-undefined">11</div>
+    </div>
+    <p><em>...compared to...</em></p>
+    <p class="example"><code>grid-auto-rows: 200px;</code></p>
+    <div class="grid-container-ex3" style="grid-auto-rows: 200px;">
+      <div class="grid-item-undefined">1</div>
+      <div class="grid-item-undefined">2</div>
+      <div class="grid-item-undefined">3</div>
+      <div class="grid-item-undefined">4</div>
+      <div class="grid-item-undefined">5</div>
+      <div class="grid-item-undefined">6</div>
+      <div class="grid-item-undefined">7</div>
+      <div class="grid-item-undefined">8</div>
+      <div class="grid-item-undefined">9</div>
+      <div class="grid-item-undefined">10</div>
+      <div class="grid-item-undefined">11</div>
+    </div>
+
+    <h4>grid-row-start, grid-row-end, grid-column-start, grid-column-end (Shorthand grid-row and grid-column)</h4>
+    <p>Grid items may also be stretched across multiple columns and rows to create a "bento box" format using <code>grid-column-start</code> and <code>grid-column-end</code> properties. The values for these properties will be the lines associated with the columns and not the columns themselves. For example, a three-column layout will have four grid lines: (1) left of the first column, (2) between the first and second column, (3) between the second and third column, and (4) to the right of the third column. The same applies to the grid rows using the grid-row-start and grid-row-end properties. Also, both the columns and rows can be adjusted using the shorthand <code>grid-column</code> and <code>grid-rows</code> properties with a forward slash between the start and end values.</p>
+    <p class="example">Grid-item 1 <code>grid-row-start: 1; grid-row-end:3;</code><br>Grid-item 4: <code>grid-column: 2 / 4;</code></p>
+    <div class="grid-container-ex4">
+      <div class="grid-item-undefined" style="grid-row-start: 1; grid-row-end:3;">1</div>
+      <div class="grid-item-undefined">2</div>
+      <div class="grid-item-undefined">3</div>
+      <div class="grid-item-undefined" style="grid-column: 2 / 4;">4</div>
+    </div>
+
+    <h4>grid-template-areas and grid-area</h4>
+    <p>More advanced layouts can be more easily created with <code>grid-template-areas</code> CSS property with a corresponding <code>grid-area</code> identification.</p>
+    <div class="example">
+      <p>HTML (with inline CSS style to define the grid-area):</p>
+      <pre><code>
+  &ltdiv class="grid-container-ex5">
+    &ltdiv style="grid-area: box-1">1&lt/div>
+    &ltdiv style="grid-area: box-2">2&lt/div>
+    &ltdiv style="grid-area: box-3">3&lt/div>
+    &ltdiv style="grid-area: box-4">4&lt/div>
+    &ltdiv style="grid-area: box-5">5&lt/div>
+    &ltdiv style="grid-area: box-6">6&lt/div>
+    &ltdiv style="grid-area: box-7">7&lt/div>
+    &ltdiv style="grid-area: box-8">8&lt/div>
+    &ltdiv style="grid-area: box-9">9&lt/div>
+  &lt/div>
+      </code></pre>
+      <p>CSS:</p>
+        <pre><code>
+  .grid-container {
+    border: 1px dotted rgba(100, 0, 100, 1);
+    background-color: rgba(100, 0, 100, 0.8);
+    display: grid;
+    min-height: 400px;
+    grid-template-columns: 100px 100px 100px 100px;
+    grid-template-rows: 100px 100px 100px 100px; 
+    grid-template-areas: 
+      "box-1 box-2 box-3 box-4" 
+      "box-1 box-5 box-5 box-4" 
+      "box-6 box-5 box-5 box-7" 
+      "box-8 box-8 box-9 box-7";
+    gap: 10px;
+  }
+        </code></pre>
+    </div>
+    
+    <div class="grid-container-ex5">
+      <div class="grid-item-undefined" style="grid-area: box-1">1</div>
+      <div class="grid-item-undefined" style="grid-area: box-2">2</div>
+      <div class="grid-item-undefined" style="grid-area: box-3">3</div>
+      <div class="grid-item-undefined" style="grid-area: box-4">4</div>
+      <div class="grid-item-undefined" style="grid-area: box-5">5</div>
+      <div class="grid-item-undefined" style="grid-area: box-6">6</div>
+      <div class="grid-item-undefined" style="grid-area: box-7">7</div>
+      <div class="grid-item-undefined" style="grid-area: box-8">8</div>
+      <div class="grid-item-undefined" style="grid-area: box-9">9</div>
+    </div>
+
+    <h4>Responsive Grids</h4>
+    <p>Responsive grids can be created using a combination of the <code>repeat()</code> and <code>minmax()</code> CSS functions. The <code>auto-fit</code> value in the repeat function will create the maximum number of columns, and the 1fr value in the <code>minmax</code> function ensures the items maximize their width for the number of items on the row.</p> 
+    <p class="example"><code>grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));</code></p>
+    </p>
+    <div class="responsive-grid">
+      <div class="grid-item-undefined">
+        <h5>Lorem Ipsum</h5>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum impedit ipsum soluta ullam dolor fuga?</p>
+      </div>
+      <div class="grid-item-undefined">
+        <h5>Lorem Ipsum</h5>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum impedit ipsum soluta ullam dolor fuga?</p>
+      </div>
+      <div class="grid-item-undefined">
+        <h5>Lorem Ipsum</h5>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum impedit ipsum soluta ullam dolor fuga?</p>
+      </div>
+      <div class="grid-item-undefined">
+        <h5>Lorem Ipsum</h5>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum impedit ipsum soluta ullam dolor fuga?</p>
+      </div>
+      <div class="grid-item-undefined">
+        <h5>Lorem Ipsum</h5>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum impedit ipsum soluta ullam dolor fuga?</p>
+      </div>
+      <div class="grid-item-undefined">
+        <h5>Lorem Ipsum</h5>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum impedit ipsum soluta ullam dolor fuga?</p>
+      </div>
+      <div class="grid-item-undefined">
+        <h5>Lorem Ipsum</h5>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum impedit ipsum soluta ullam dolor fuga?</p>
+      </div>
+      <div class="grid-item-undefined">
+        <h5>Lorem Ipsum</h5>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum impedit ipsum soluta ullam dolor fuga?</p>
+      </div>
+      <div class="grid-item-undefined">
+        <h5>Lorem Ipsum</h5>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum impedit ipsum soluta ullam dolor fuga?</p>
+      </div>
+      <div class="grid-item-undefined">
+        <h5>Lorem Ipsum</h5>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum impedit ipsum soluta ullam dolor fuga?</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

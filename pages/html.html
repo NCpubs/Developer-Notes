@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML</title>
+  <link rel="icon" type="image/x-icon" href="../assets/images/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/fonts.css">
+</head>
+
+<body id="top">
+
+<header>
+  <div class="bg"></div>
+  <div class="bg-overlay"></div>
+  <a id="top-icon" href="#top"><svg xmlns="http://www.w3.org/2000/svg" height="2rem" viewBox="0 -960 960 960" width="2rem" fill="#e3e3e3"><path d="M440-320h80v-168l64 64 56-56-160-160-160 160 56 56 64-64v168Zm40 240q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></svg></a>
+  <div class="banner">
+    <h1>HTML</h1>
+    
+    <nav class="nav-drop-down">
+      <input type="checkbox" id="sidebar-active">
+
+      <label for="sidebar-active" class="sidebar-button-open">
+        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/></svg>
+      </label>
+
+      <label id="sidebar-overlay" for="sidebar-active"></label>
+      <div class="nav-links-container">
+        <label for="sidebar-active" class="sidebar-button-close">
+              <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
+        </label>
+        <a href="../index.html" class="home-link">Home</a>
+        <a href="../pages/vs-code.html">VS Code</a>
+        <a href="../pages/html.html">HTML</a>
+        <a href="../pages/css.html">CSS</a>
+        <a href="../pages/javascript.html">JavaScript</a>
+        <a href="../pages/misc.html">Miscellaneous</a>
+      </div>
+    </nav> 
+  </div>
+</header>
+
+<main>
+
+  <nav class="contents">
+    <h2>Contents</h2>
+    <a href="#bm-miscellaneous">Miscellaneous</a>
+    <a href="#bm-video">Video</a>
+    <a href="#bm-forms-inputs">Forms and Inputs</a>
+  </nav>
+
+  <p>Hyper-text Mark-up Language (HTML) is a mark-up language that uses element <strong>tags</strong> and <strong>attributes</strong> to be read by a web browser. <em>Semantic</em> HTML tags are important. For example, having headings tagged as h1, h2, h3, etc., is more semantically important than simply styling the paragraph or text to look like a heading. Additionally, using the <strong>strong</strong> tag is more important than using the <b>bold (b)</b> tag, and using the <em>em (for emphasis)</em> is more semantically important than using the <i>italics (i)</i> tag.</p>
+
+  <section>
+    <h2 id="bm-miscellaneous">Miscellaneous</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Description</th>
+          <th>Note</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Tooltip</td>
+          <td><p>To create a tooltip that displays on hover, use the "title" attribute on the html element.</p><p class="example">&lt;button title="This is a tooltip example">Hover Here for Example&lt;/button> <br><br> <button style="border-radius: 1em; padding: 0.5rem;" title="This is a tooltip example">Hover Here for Example</button></p></td>
+        </tr>
+        <tr>
+          <td>Bookmark Links</td>
+          <td><p>To create a "bookmark link," which is an anchor tag that navigates to a specified HTML element on the page, you must give the elment an ID. Then, the href in the anchor tag will start with #.</p><p class="example"><a href="#top">Example to top of page</a><br>&lt;a href="#top">&#9650&lt/a><br>&ltbody id="top">&lt;/body></p></td>
+        </tr>
+        <tr>
+          <td>Links open in new window</td>
+          <td>To make an anchor tag open a link in a new window (or tab, depending on the browser settings), you use the <strong>target</strong> attribute with the <strong>_blank</strong> value.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2 id="bm-video">Video</h2>
+    <p>Find copyright free pictures and video at <a href="https://www.pexels.com/" target="_blank">Pexels</a>. When adding the video element to HTML code, be sure to set the width and height attributes. This will ensure the browser reserves the space when creating the DOM and will avoid display changes during that. Define the width and height of images images as well.</p>
+    <h3>Video with controls</h3>
+    <p class="example">&lt;video controls height="auto" width="100%"src="../assets/video/7513671-uhd_3840_2160_24fps.mp4">&lt;/video&gt;</p>
+    <video controls height="auto" width="100%"src="../assets/video/7513671-uhd_3840_2160_24fps.mp4"></video>
+    <h3>Autoplay video</h3>
+    <p>The best practice is to mute autoplay videos by default. Otherwise, many modern browsers will block the video. You can also add <strong>controls</strong> to allow the user to unmute.</p>
+    <p class="example">&lt;video autoplay muted loop width="100%" height="auto" src="../assets/video/7513671-uhd_3840_2160_24fps.mp4">&lt;/video></p>
+    <video autoplay muted loop width="100%" height="auto" src="../assets/video/7513671-uhd_3840_2160_24fps.mp4"></video>
+  </section>
+
+  <section>
+    <h2 id="bm-forms-inputs">Forms and Inputs</h2>
+    <h3>Form Example</h3>
+    <form>
+      <input type="text" placeholder="This is a text input" title="This is a tooltip example.">
+      <br>
+      <input type="number" placeholder="This is a number input">
+      <br>
+      <p>The placeholder attribute provides the hint text</p>
+      <input type="number" value="2025">
+      <p>The value attribute sets the default value.</p>
+      
+      <p>The label element can be provided and associated with the input field.</p>
+      <label for="happy">Happy user?</label>
+      <input id="happy" type="checkbox">
+
+      <label for="dropdown">Select an option</label>
+      <select id="dropdown">
+        <option value="option1">Option 1</option>
+        <option selected value="option2">Option 2</option>
+        <option value="option3">Option 3</option>
+        <p>The selected attribute sets the default for a select</p>
+      </select>
+    </form>
+
+    <h3>Input Types Examples</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Input Type</th>
+          <th>Example Code</th>
+          <th>Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Text</td>
+          <td>&lt;input type="text" placeholder="text input"></td>
+          <td><input type="text" placeholder="text input"></td>
+        </tr>
+        <tr>
+          <td>Number</td>
+          <td>&lt;input type="number" placeholder="number input"></td>
+          <td><input type="number" placeholder="number input"></td>
+        </tr>
+        <tr>
+          <td>Checkbox</td>
+          <td>&lt;input type="checkbox"></td>
+          <td><input type="checkbox"></td>
+        </tr>
+        <tr>
+          <td>Password</td>
+          <td>&lt;input type="password" placeholder="password input"></td>
+          <td><input type="password" placeholder="password input"></td>
+        </tr>
+        <tr>
+          <td>Email</td>
+          <td>&lt;input type="email" placeholder="email input"></td>
+          <td><input type="email" placeholder="email input"></td>
+        </tr>
+        <tr>
+          <td>Submit</td>
+          <td>&lt;input type="submit"></td>
+          <td><input type="submit"></td>
+        </tr>
+        <tr>
+          <td>Reset</td>
+          <td>&lt;input type="reset"></td>
+          <td><input type="reset"></td>
+        </tr>
+        <tr>
+          <td>Radio</td>
+          <td>
+            &lt;label for="male">male</label>
+            &lt;input id="male" type="radio" name="gender">
+            &lt;label for="female">female</label>
+            &lt;input id="female" type="radio" name="gender">
+          </td>
+          <td>
+            <label for="male">male</label>
+            <input id="male" type="radio" name="gender">
+            <label for="female">female</label>
+            <input id="female" type="radio" name="gender">
+          </td>
+        </tr>
+        <tr>
+          <td>Date</td>
+          <td>&lt;input type="date"></td>
+          <td><input type="date"></td>
+        </tr>
+        <tr>
+          <td>Time</td>
+          <td>&lt;input type="time"></td>
+          <td><input type="time"></td>
+        </tr>
+        <tr>
+          <td>Color</td>
+          <td>&lt;input type="color"></td>
+          <td><input type="color"></td>
+        </tr>
+        <tr>
+          <td>File</td>
+          <td>&lt;input type="file"></td>
+          <td><input type="file"></td>
+        </tr>
+        <tr>
+          <td>Search</td>
+          <td>&lt;input type="search" placeholder="search input field"></td>
+          <td><input type="search" placeholder="search input field"></td>
+        </tr>       
+      </tbody>
+    </table>
+
+  </section>
+
+
+</main>
+</body>
+</html>

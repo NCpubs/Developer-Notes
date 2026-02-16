@@ -1,0 +1,465 @@
+:root {
+  --primary-color: #050634;
+  --primary-color-transparent: #050634E6;
+  --secondary-color: #384492;
+  --tertiary-color: #CFB98B;
+  --opposite-color: #CED3E5;
+  --soft-color: #89818D;
+  --highlight-color: rgba(117, 117, 16, 0.8);
+  --color-a1: #BF8E70;
+  --font-family-headings: "PoiretOne";
+  --font-family-headings-secondary: sans-serif;
+  --font-family-body: sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  color: var(--opposite-color); 
+}
+
+a {
+  text-decoration: none;
+  color: #ADAFF7;
+}
+
+a:hover {
+  color: #8184f2;
+}
+
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.animate-card {
+  margin: 0 auto;
+  padding: 2em;
+  width: 300px;
+  background: #1c1f2b;
+  text-align: center;
+  border-radius: 10px;
+  position: relative;
+}
+
+.animate-card::after, .animate-card::before {
+  --angle: 0deg;
+  content: "";
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  background-image: conic-gradient(from var(--angle),red, orange, yellow, green, blue, indigo, violet, red);
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  z-index: -1;
+  padding: 3px;
+  border-radius: 10px;
+  animation: 3s spin linear infinite;
+}
+
+.animate-card-2::after, .animate-card-2::before {
+ background-image: conic-gradient(from var(--angle),transparent 70%, blue);
+}
+
+.animate-card::before {
+  filter: blur(1.5rem);
+  opacity: 0.5;
+}
+
+@keyframes spin{
+  from{
+    --angle: 0deg;
+  }
+  to {
+    --angle: 360deg;
+  }
+}
+
+
+.banner {
+  display: flex;
+  width: 100vw;
+  height: 3em;
+  background-color: var(--primary-color-transparent);
+  position: fixed;
+  padding: 0 1rem;
+  align-items: center;
+  font-family: var(--font-family-headings), var(--font-family-headings-secondary);
+  font-weight: bold;
+  top: 0;
+  left: 0;
+  z-index: 5;
+}
+
+.bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100vh;
+  background-color: black;
+  background-image: url("../assets/images/earth_from_pexels.jpg");
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: auto max(min(77vw, 800px), calc(30rem));
+  background-attachment: fixed; 
+}
+
+.bg-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100vh;
+  background-color: rgba( 0, 0, 0, .66);
+}
+
+body {
+  width: min(80vw, 7.5in);
+  margin: 0 auto;
+  padding: 5em 0;
+}
+
+.box {
+  aspect-ratio: 1/1;
+  width: 50%;
+  height: auto;
+  margin: 1rem auto;
+  border: 1px solid;
+  align-content:center;
+  text-align: center;
+  padding: 2em;
+}
+
+button {
+  padding: 0.5rem;
+  color: var(--primary-color)
+}
+
+code {
+  color: rgb(131, 143, 159);
+  text-wrap: wrap;
+}
+
+.contents {
+  border: 1px solid var(--primary-color);
+  padding: 1rem;
+  margin: 2rem 0;
+  text-align: center;
+  background-color: var(--soft-color);
+}
+
+.contents a {
+  display: inline-block;
+  color: var(--secondary-color);
+  background-color:#E5E7EB;
+  border: 1px solid var(--secondary-color);
+  border-radius: 1rem;
+  padding: 0.25rem 1rem;
+  margin: 0.5rem 0.25rem 0 0.25rem;
+  text-decoration: none;
+  transition: all 0.5s;
+}
+
+.contents a:hover {
+  background-color: var(--opposite-color);
+  scale: 1.1;
+}
+
+.contents h2 {
+  border: none;
+  font-size: 1rem;
+  font-family: var(--font-family-body);
+  font-weight: bold;
+  color: var(--primary-color);
+  padding: 0;
+  margin: 0;
+}
+
+.example {
+  display: block;
+  border: 1px dotted rgba(150, 150, 0, .8);
+  background-color: rgba(120, 120, 0, .5);
+  padding: 1em;
+  margin: 1em 0;
+}
+
+form {
+  border: 1px solid rgba(100, 100, 100, 1);
+  background-color: rgba(100, 100, 100, 0.8);
+  padding: 1rem;
+}
+
+h1 {
+  position: relative;
+  left: 50%;
+  top: 0%;
+  translate: -50% 0;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+h2 {
+  color: var(--tertiary-color);
+  margin: 3rem 0 1rem 0;
+  font-size: 1.5rem;
+  border-bottom: 0.1rem solid;
+  font-family: var(--font-family-headings), var(--font-family-headings-secondary);
+}
+
+h3 {
+  color: var(--tertiary-color);
+  margin: 2rem 0 1rem 0;
+  font-size: 1rem;
+  border-bottom: 0.1rem dotted;
+  font-family: var(--font-family-headings), var(--font-family-headings-secondary);
+}
+
+h4 {
+  color: var(--tertiary-color);
+  margin: 1rem 0 1rem 0;
+  font-size: 1rem;
+  font-family: var(--font-family-headings), var(--font-family-headings-secondary);
+}
+
+main {
+  width: 100%;
+}
+
+.nav-drop-down {
+  width: 99vw;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.nav-drop-down a {
+  font-size: smaller;
+  height: 100%;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--opposite-color);
+  transition: all 0.5s ease-in-out;
+}
+
+.nav-drop-down a:hover {
+  background-color: var(--tertiary-color);
+}
+
+.nav-drop-down .home-link{
+  margin-right: auto;
+}
+
+.nav-drop-down svg{
+  fill: var(--opposite-color);
+}
+
+.nav-links-container {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.nav-feature {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-family-headings), var(--font-family-headings-secondary);
+  font-weight: bold;
+}
+
+.nav-feature a {
+  background-color:#E5E7EB;
+  border: 1px solid var(--secondary-color);
+  border-radius: 1rem;
+  box-shadow: 
+    0 -0.5em 1em rgba(200, 200, 200, 0.5), /* center-top shadow */
+    0 0.5em 1em rgba(200, 200, 200, 0.5), /* center-bottom shadow */
+    -0.5em 0 1em rgba(200, 200, 200, 0.5), /* left shadow */
+    0.5em 0 1em rgba(200, 200, 200, 0.5); /* right shadow */
+  color: var(--secondary-color);
+  display: block;
+  font-size: 1.1rem;
+  margin: 1em;
+  padding: 0.5em 3em;
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.5s ease-in-out;
+}
+
+.nav-feature  a:hover {
+  background-color: var(--opposite-color);
+  scale: 1.1;
+}
+
+p {
+  margin-top: 1em;
+  margin-bottom: 1em;
+}
+
+.relative {
+  position: relative;
+}
+
+#sidebar-active {
+  display: none;
+}
+
+.sidebar-button-open, .sidebar-button-close {
+  display: none;
+}
+
+#sidebar-overlay {
+  transition: all 0.66s ease-in-out;
+}
+
+strong {
+  color: var(--color-a1)
+}
+
+#top-icon {
+  position: fixed;
+  right: 0%;
+  bottom: 0%;
+  translate: -50% -50%;
+  z-index: 5;
+}
+
+#top-icon svg {
+  fill: var(--opposite-color);
+}
+
+
+/* -------------------------------------------------- */
+/* TABLE STYLING */
+/* The following table styles were adapted from a MS Copilot response via prompt "Please recommend CSS code for simple table styling for all applicable table tags." */
+/* -------------------------------------------------- */
+
+table {
+  width: 100%;              /* Full width */
+  border-collapse: collapse; /* Merge borders for clean look */
+  margin: 1em 0;            /* Space around table */
+}
+
+thead th {
+  background-color: var(--primary-color-transparent); /* Light gray background */
+  text-align: center;          /* Align text to the center */
+  padding: 10px;
+  border-bottom: 2px solid var(--opposite-color);
+  color: var(--opposite-color);
+}
+
+tbody td {
+  padding: 10px;
+  border-bottom: 1px solid var(--opposite-color);
+}
+
+tbody tr:hover {
+  background-color: var(--highlight-color); /* Subtle highlight */
+}
+
+tfoot td {
+  font-weight: bold;
+  padding: 10px;
+  border-top: 2px solid var(--opposite-color);
+  background-color: var(--opposite-color);
+}
+
+/* Optional: zebra striping */
+/* tbody tr:nth-child(even) {
+  background-color: #fdfdfd;
+} */
+
+/* -------------------------------------------------- */
+/* LIST STYLING */
+/* The following list styles were adapted from a MS Copilot response via prompt "Please recommend basic CSS style for lists and the associated elements." */
+/* -------------------------------------------------- */
+
+/* Reset default browser padding/margin */
+ul, ol {
+  margin: 0;
+  padding: 0;
+}
+
+/* Style unordered lists */
+ul {
+  list-style-type: disc;   /* options: circle, square, none */
+  padding-left: 1.5rem;    /* indentation */
+}
+
+/* Style ordered lists */
+ol {
+  list-style-type: decimal; /* options: lower-alpha, upper-roman, etc. */
+  padding-left: 1.5rem;
+}
+
+/* Style list items */
+li {
+  margin: 0.5rem 0;        /* spacing between items */
+  line-height: 1.1;        /* readability */
+}
+
+ul ul, ol ol {
+  margin-left: 1rem;       /* indent nested lists */
+  list-style-type: circle; /* differentiate nested levels */
+}
+
+/* -------------------------------------------------- */
+/* RESPONSIVE STYLING */
+/* -------------------------------------------------- */
+
+@media(max-width: 980px) {
+  .nav-links-container {
+    flex-direction: column;
+    align-items: flex-start;
+    position: fixed;
+    top: 0;
+    right: -100%;
+    z-index: 10;
+    width: 250px;
+    background-color: var(--primary-color);
+    box-shadow: -5px 0 5px rgba(0, 0, 0, 0.25);
+    transition: 0.66s ease-in-out;
+  }
+
+  .nav-drop-down a {
+    box-sizing: border-box;
+    height: auto;
+    width: 100%;
+    padding: 20px 30px;
+    justify-content: flex-start;
+  }
+
+  .sidebar-button-open, .sidebar-button-close {
+    padding: 20px;
+    display: block;
+  }
+
+  #sidebar-active:checked ~ .nav-links-container {
+    right: 0;
+  }
+
+  #sidebar-active:checked ~ #sidebar-overlay {
+    background-color: rgba(0, 0, 0, 0.5);
+    height: 100%;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9;
+  }
+}

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VS Code</title>
+  <link rel="icon" type="image/x-icon" href="../assets/images/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/fonts.css">
+</head>
+
+<body id="top">
+
+<header>
+  <div class="bg"></div>
+  <div class="bg-overlay"></div>
+  <a id="top-icon" href="#top"><svg xmlns="http://www.w3.org/2000/svg" height="2rem" viewBox="0 -960 960 960" width="2rem" fill="#e3e3e3"><path d="M440-320h80v-168l64 64 56-56-160-160-160 160 56 56 64-64v168Zm40 240q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></svg></a>
+  <div class="banner">
+    <h1>VS Code</h1>
+    
+    <nav class="nav-drop-down">
+      <input type="checkbox" id="sidebar-active">
+
+      <label for="sidebar-active" class="sidebar-button-open">
+        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/></svg>
+      </label>
+
+      <label id="sidebar-overlay" for="sidebar-active"></label>
+      <div class="nav-links-container">
+        <label for="sidebar-active" class="sidebar-button-close">
+              <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
+        </label>
+        <a href="../index.html" class="home-link">Home</a>
+        <a href="../pages/vs-code.html">VS Code</a>
+        <a href="../pages/html.html">HTML</a>
+        <a href="../pages/css.html">CSS</a>
+        <a href="../pages/javascript.html">JavaScript</a>
+        <a href="../pages/misc.html">Miscellaneous</a>
+      </div>
+    </nav> 
+  </div>
+</header>
+
+<main>
+  <nav class="contents">
+    <h2>Contents</h2>
+    <a href="#bm-hex-transparency">Hex Color Code Transparency</a>
+    <a href="#bm-shortcuts">Shortcuts</a>
+    <a href="#bm-extensions">Extensions</a>
+  </nav>
+
+  <section>
+    <h2 id="bm-hex-transparency">Hex Color Code Transparency</h2>
+    <table> <!-- This table is courtesy of Copilot. -->
+      <thead>
+        <tr>
+          <th>Transparency (%)</th>
+          <th>Hex alpha (last two digits)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>0% (Transparent)</td><td>00</td></tr>
+        <tr><td>10%</td><td>1A</td></tr>
+        <tr><td>20%</td><td>33</td></tr>
+        <tr><td>30%</td><td>4D</td></tr>
+        <tr><td>40%</td><td>66</td></tr>
+        <tr><td>50%</td><td>80</td></tr>
+        <tr><td>60%</td><td>99</td></tr>
+        <tr><td>70%</td><td>B3</td></tr>
+        <tr><td>80%</td><td>CC</td></tr>
+        <tr><td>90%</td><td>E6</td></tr>
+        <tr><td>100% (Opaque)</td><td>FF</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2 id="bm-shortcuts">Shortcuts</h2>
+    <table cellspacing="20">
+      <thead>
+        <tr>
+          <th>Action</th>
+          <th>Shortcut</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Duplicate Line</td>
+          <td>
+            <strong>SHIFT + ALT + ↓</strong> (to duplicate down)
+            <br/>
+            <strong>Shift + ALT + ↑</strong> (to duplicate up)
+          </td>
+        </tr>
+        <tr>
+          <td>Word Wrap</td>
+          <td><strong>Alt + Z</strong></td>
+        </tr>
+        <tr>
+          <td>Go To Line #</td>
+          <td><strong>Ctrl + G</strong> (Enter the line number then press enter.)</td>
+        </tr>
+        <tr>
+          <td>Insert  New Line</td>
+          <td><strong>Ctrl + Enter</strong></td>
+        </tr>
+        <tr>
+          <td>Lorem Ipsom</td>
+          <td>Filler text can be added via VS Code by typing Lorem and the number of words and pressing tab to autocomplete (e.g., Lorem10)<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Adipisci, autem.</p></td>
+        </tr>
+        <tr>
+          <td>Multiple Cursors</td>
+          <td>
+            <p>Mouse</p>
+            <ul>
+              <li><strong>Alt + Click</strong> → Add a new cursor at the clicked position.</li>
+              <li><strong>Alt + Shift + Drag</strong> → Create a rectangular block selection with multiple cursors.</li>
+            </ul>
+            <p>Keyboard</p>
+            <ul>
+              <li><strong>Ctrl + Alt + Down Arrow</strong> → Add a cursor on the line below.</li>
+              <li><strong>Ctrl + Alt + Up Arrow</strong> → Add a cursor on the line above.</li>
+              <li><strong>Ctrl + D</strong> → Select the next occurrence of the current word and add a cursor.</li>
+              <li><strong>Ctrl + Shift + L</strong> → Select all occurrences of the current word and place cursors at each.</li>
+              <li><strong>Esc</strong> → Clear all cursors and return to a single one.</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td>Cursor Movement</td>
+          <td><ul>
+            <li><strong>Ctrl + Right Arrow</strong> → Moves the cursor word by word to the right.</li>
+            <li><strong>End</strong> → Jumps to the end of the current line.</li>
+            <li><strong>Ctrl + Shift + *</strong> → Jumps between matching brackets/tags.</li>
+          </ul></td>
+        </tr>
+        <tr>
+          <td>Open the Command Pallet</td>
+          <td><strong>Ctrl + Shift + P</strong></td>
+        </tr>
+        <tr>
+          <td>Add Labeled Bookmark <br>(via the Bookmarks extension)</td>
+          <td><strong>Alt + B</strong> <br>(Manually configured via @command:bookmarks.toggleLabeled)</td>
+        </tr>
+        <tr>
+          <td>Comment</td>
+          <td>
+            <ul>
+              <li>Line comment (whole line): <strong> Ctrl + /</strong></li>
+              <li>Block comment (only the selection): <strong>Shift + Alt + A</strong></li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2 id="bm-extensions">Extensions</h2>
+    <table>
+      <thead>
+        <tr>
+          <td>Extension</td>
+          <td>Author</td>
+          <td>Description</td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Live Preview</td>
+          <td>Microsoft</td>
+          <td>An extension that hosts a local server for you to preview your web projects on within the VS Code application. The preview updates automatically as you make changes, so there is no need to refresh a webpage.</td>
+        </tr>
+        <tr>
+          <td>Bookmarks</td>
+          <td>Alessandro Fragnani</td>
+          <td>Allows the user to set bookmarks within the code to help with navigation. The user can label bookmarks if desired. There is also a bookmark explorer added.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+  
+</body>
+</html>

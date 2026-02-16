@@ -1,0 +1,8 @@
+@font-face {
+  font-family: "PoiretOne";
+  src: url("../assets/fonts/Poiret_One/PoiretOne-Regular.woff2") format("woff2"), /* modern browsers */
+       url("../assets/fonts/Poiret_One/PoiretOne-Regular.woff") format("woff"),   /* fallback */
+       url("../assets/fonts/Poiret_One/PoiretOne-Regular.ttf") format("truetype"); /* legacy */
+  font-weight: normal;
+  font-style: normal;
+}
